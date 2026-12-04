@@ -593,17 +593,20 @@
   if (bgCanvas && !reducedMotion) {
     const ctx = bgCanvas.getContext('2d');
     if (ctx) {
+      const isCoarse = window.matchMedia('(hover: none), (pointer: coarse)').matches;
       let w = 0, h = 0, dpr = 1;
       let particles = [];
       let rafId = null;
 
       const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
-      const RADIUS = 250;
-      const LINK_DIST = 125;
+      const RADIUS = isCoarse ? 160 : 250;
+      const LINK_DIST = isCoarse ? 90 : 125;
 
       const buildParticles = () => {
         const area = w * h;
-        const count = Math.max(85, Math.min(210, Math.floor(area / 7800)));
+        const count = isCoarse
+          ? Math.max(36, Math.min(54, Math.floor(area / 9000)))
+          : Math.max(85, Math.min(210, Math.floor(area / 7800)));
         particles = Array.from({ length: count }, (_, idx) => {
           const ox = Math.random() * w;
           const oy = Math.random() * h;
@@ -614,31 +617,56 @@
             len: 4 + Math.random() * 5.5,
             angle: Math.random() * Math.PI * 2,
             phase: Math.random() * Math.PI * 2,
-            speed: 0.006 + Math.random() * 0.008,
+            speed: 0.005 + Math.random() * 0.007,
             isNode: idx % 4 === 0,
           };
         });
       };
 
-      const resizeCanvas = () => {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
+      const resizeCanvas = (force = false) => {
+        const newW = document.documentElement.clientWidth || window.innerWidth;
+        const newH = bgCanvas.clientHeight || window.innerHeight;
+        // Ignore mobile address-bar show/hide height fluctuations while scrolling
+        if (!force && Math.abs(newW - w) < 16 && Math.abs(newH - h) < 180) return;
+
+        dpr = Math.min(window.devicePixelRatio || 1, isCoarse ? 1.5 : 2);
+        w = newW;
+        h = newH;
         bgCanvas.width = Math.floor(w * dpr);
         bgCanvas.height = Math.floor(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         buildParticles();
       };
 
-      window.addEventListener('resize', resizeCanvas, { passive: true });
+      window.addEventListener('resize', () => resizeCanvas(false), { passive: true });
+      window.addEventListener('orientationchange', () => setTimeout(() => resizeCanvas(true), 220), { passive: true });
+
       window.addEventListener('pointermove', e => {
+        if (isCoarse && e.pointerType === 'touch') return;
         pointer.tx = e.clientX;
         pointer.ty = e.clientY;
         pointer.active = true;
       }, { passive: true });
-      window.addEventListener('pointerleave', () => {
-        pointer.active = false;
-      }, { passive: true });
+
+      if (isCoarse) {
+        let touchFadeTimer = null;
+        window.addEventListener('pointerdown', e => {
+          pointer.tx = e.clientX;
+          pointer.ty = e.clientY;
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.active = true;
+          clearTimeout(touchFadeTimer);
+          touchFadeTimer = setTimeout(() => { pointer.active = false; }, 900);
+        }, { passive: true });
+        window.addEventListener('pointerup', () => { pointer.active = false; }, { passive: true });
+        window.addEventListener('pointercancel', () => { pointer.active = false; }, { passive: true });
+        window.addEventListener('scroll', () => { pointer.active = false; }, { passive: true });
+      } else {
+        window.addEventListener('pointerleave', () => {
+          pointer.active = false;
+        }, { passive: true });
+      }
 
       const drawFrame = () => {
         ctx.clearRect(0, 0, w, h);

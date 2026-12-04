@@ -171,8 +171,8 @@ h3 { font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: -.01e
 
 /* ---------- Interactive Background Field ---------- */
 .bg-field {
-  position: fixed; inset: 0;
-  width: 100%; height: 100%;
+  position: fixed; top: 0; left: 0;
+  width: 100vw; height: 100vh; height: 100lvh;
   z-index: 0; pointer-events: none;
 }
 main, .site-footer { position: relative; z-index: 1; }
@@ -727,6 +727,18 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 .footer-nav { display: flex; flex-wrap: wrap; gap: 10px 28px; align-content: flex-start; }
 .footer-nav a, .footer-bottom a { font-size: 14px; transition: color .2s; }
 .footer-nav a:hover, .footer-bottom a:hover { color: var(--accent-bright); }
+.footer-qr {
+  display: inline-flex; align-items: center; gap: 14px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.footer-qr img {
+  width: 76px; height: 76px;
+  padding: 4px; background: #ffffff; border-radius: 8px;
+}
+.footer-qr span { font-size: 11.5px; line-height: 1.45; color: var(--muted); }
 .footer-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 24px; font-size: 13px; }
 
 /* ---------- Reveal animation ---------- */
