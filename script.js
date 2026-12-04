@@ -70,113 +70,43 @@
   }, { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach(s => spy.observe(s));
 
-  /* ---------- Hero: Guest Card cipher scramble & scan simulation ---------- */
-  const guestCard = $('#guestCard');
-  const gcScan = $('#gcScan');
-  const gcStatus = $('#gcStatus');
-  const gcGuest = $('#gcGuest');
-  const gcPass = $('#gcPass');
-  const gcFootText = $('#gcFootText');
-  const toggleMaskBtn = $('#toggleMaskBtn');
+  /* ---------- Hero: Interactive Shield Radar ---------- */
+  const shieldRadar = $('#shieldRadar');
+  const radarNodes = $$('#shieldRadar .sr-node');
+  const radarText = $('#radarText');
 
-  const scenarios = [
-    { plainName: 'Иванов А. С.', maskedName: 'DG-4827', plainPass: '4018 742910', maskedPass: '•••• ••••••' },
-    { plainName: 'Соколова Е. В.', maskedName: 'DG-6194', plainPass: '4512 883401', maskedPass: '•••• ••••••' },
-    { plainName: 'Волков Д. М.', maskedName: 'DG-9031', plainPass: '4009 517264', maskedPass: '•••• ••••••' },
-  ];
-  const CIPHER_CHARS = '0123456789ABCDEF#%*§';
-  let scenarioIdx = 0;
-  let isMasked = true;
-  let autoCycleTimer = null;
-  let stepRevealTimer = null;
+  if (shieldRadar && radarNodes.length && radarText) {
+    let radarIdx = 0;
+    let radarTimer = null;
 
-  const triggerScan = () => {
-    if (!gcScan || reducedMotion) return;
-    gcScan.classList.remove('is-scanning');
-    void gcScan.offsetWidth;
-    gcScan.classList.add('is-scanning');
-  };
-
-  const scrambleTo = (el, target, duration = 550) => {
-    if (!el) return;
-    if (el._raf) cancelAnimationFrame(el._raf);
-    if (reducedMotion) {
-      el.textContent = target;
-      return;
-    }
-    const start = performance.now();
-    const len = target.length;
-    const tick = now => {
-      const progress = Math.min((now - start) / duration, 1);
-      const locked = Math.floor(progress * len);
-      let out = '';
-      for (let i = 0; i < len; i++) {
-        if (target[i] === ' ') {
-          out += ' ';
-        } else if (i < locked) {
-          out += target[i];
-        } else {
-          out += CIPHER_CHARS[Math.floor(Math.random() * CIPHER_CHARS.length)];
-        }
-      }
-      el.textContent = out;
-      if (progress < 1) {
-        el._raf = requestAnimationFrame(tick);
-      } else {
-        el.textContent = target;
-        el._raf = null;
-      }
+    const activateRadarNode = idx => {
+      radarIdx = idx;
+      radarNodes.forEach((btn, i) => btn.classList.toggle('is-active', i === idx));
+      radarText.textContent = radarNodes[idx].dataset.msg || '';
     };
-    el._raf = requestAnimationFrame(tick);
-  };
 
-  const applyCardState = (masked, animate = true) => {
-    const s = scenarios[scenarioIdx];
-    isMasked = masked;
-    guestCard.classList.toggle('is-exposed', !masked);
-    gcStatus.classList.toggle('is-exposed', !masked);
-    gcStatus.querySelector('span').textContent = masked ? 'Защищено' : 'Открытые данные';
-    gcFootText.textContent = masked ? 'Псевдонимизация выполнена · 152-ФЗ' : 'Данные не защищены · риск утечки';
-    toggleMaskBtn.textContent = masked ? 'Показать исходные данные' : 'Защитить данные';
-    toggleMaskBtn.setAttribute('aria-pressed', String(masked));
+    const startRadarCycle = () => {
+      if (reducedMotion) return;
+      clearInterval(radarTimer);
+      radarTimer = setInterval(() => {
+        activateRadarNode((radarIdx + 1) % radarNodes.length);
+      }, 2800);
+    };
 
-    const nameTarget = masked ? s.maskedName : s.plainName;
-    const passTarget = masked ? s.maskedPass : s.plainPass;
-    if (animate) {
-      triggerScan();
-      scrambleTo(gcGuest, nameTarget, 550);
-      scrambleTo(gcPass, passTarget, 550);
-    } else {
-      gcGuest.textContent = nameTarget;
-      gcPass.textContent = passTarget;
-    }
-  };
-
-  const stopAutoCycle = () => {
-    clearInterval(autoCycleTimer);
-    clearTimeout(stepRevealTimer);
-  };
-
-  const startAutoCycle = () => {
-    if (reducedMotion) return;
-    stopAutoCycle();
-    autoCycleTimer = setInterval(() => {
-      if (!isMasked) return;
-      scenarioIdx = (scenarioIdx + 1) % scenarios.length;
-      applyCardState(false, true);
-      stepRevealTimer = setTimeout(() => {
-        applyCardState(true, true);
-      }, 1500);
-    }, 5200);
-  };
-
-  if (guestCard && toggleMaskBtn) {
-    toggleMaskBtn.addEventListener('click', () => {
-      stopAutoCycle();
-      applyCardState(!isMasked, true);
-      if (isMasked) startAutoCycle();
+    radarNodes.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        activateRadarNode(idx);
+        startRadarCycle();
+      });
+      btn.addEventListener('pointerenter', () => {
+        activateRadarNode(idx);
+        clearInterval(radarTimer);
+      });
+      btn.addEventListener('pointerleave', startRadarCycle);
     });
-    startAutoCycle();
+
+    activateRadarNode(0);
+    startRadarCycle();
   }
 
   /* ---------- Pointer spotlight on desktop cards ---------- */
