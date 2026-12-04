@@ -147,6 +147,8 @@ h3 { font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: -.01e
 }
 
 .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); flex-shrink: 0; }
+.brand img { transition: transform .3s var(--ease), filter .3s; }
+.brand:hover img { transform: scale(1.06); filter: drop-shadow(0 0 10px rgba(45, 212, 191, 0.35)); }
 .brand-text { font-family: var(--sans); font-size: 19px; font-weight: 800; letter-spacing: -.02em; }
 .brand-text em { font-style: normal; color: var(--accent-bright); }
 
@@ -318,7 +320,7 @@ h3 { font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: -.01e
 }
 .feature-card h3 { margin-top: 24px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
 .feature-card p { margin-top: 14px; color: var(--muted); }
-.icon-lg { width: 40px; height: 40px; fill: var(--accent-soft); stroke: var(--accent-bright); stroke-width: 1.6; }
+.brand-crest { width: 52px; height: 52px; filter: drop-shadow(0 8px 20px rgba(20, 184, 166, 0.25)); }
 
 .risk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .risk-list li { display: flex; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); }
@@ -327,25 +329,14 @@ h3 { font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: -.01e
 .risk-list p { margin-top: 6px; color: var(--muted); font-size: 15px; }
 
 /* ---------- About ---------- */
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 80px); }
+.goal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .goal-box {
-  margin-top: 22px; padding: 22px 24px;
+  padding: 28px 30px;
   border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
 }
-.goal-box h3 { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-bright); margin-bottom: 8px; }
+.goal-box h3 { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-bright); margin-bottom: 10px; }
 .goal-box p { color: var(--ink); }
 .list-title { font-size: 24px; font-weight: 700; letter-spacing: -.02em; margin-bottom: 20px; }
-.task-list { list-style: none; counter-reset: t; margin: 0; padding: 0; }
-.task-list li {
-  counter-increment: t; position: relative;
-  padding: 14px 0 14px 52px; border-bottom: 1px solid var(--line);
-  color: var(--muted);
-}
-.task-list li::before {
-  content: counter(t, decimal-leading-zero);
-  position: absolute; left: 0; top: 14px;
-  font-family: var(--mono); font-size: 16px; font-weight: 600; color: var(--accent-bright);
-}
 
 /* ---------- Modules ---------- */
 .modules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
@@ -447,19 +438,30 @@ h3 { font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: -.01e
 
 .stat-gauge {
   position: relative; display: grid; place-items: center;
-  width: 146px; height: 146px; margin: 22px 0 18px;
+  width: 152px; height: 152px; margin: 22px auto 20px;
 }
 .stat-gauge .ring,
 .stat-gauge .stat-value { grid-area: 1 / 1; }
 .ring { width: 100%; height: 100%; display: block; }
+.ring-orbit {
+  fill: none; stroke: rgba(45, 212, 191, 0.25); stroke-width: 1.25; stroke-dasharray: 4 7;
+  transform-origin: 60px 60px; animation: spinSlow 24s linear infinite;
+}
 .ring-track { fill: none; stroke: var(--surface-2); stroke-width: 7; }
 .ring-fill {
   fill: none; stroke: var(--accent-bright); stroke-width: 7; stroke-linecap: round;
   stroke-dasharray: 314.16; stroke-dashoffset: 314.16;
   transform: rotate(-90deg); transform-origin: 60px 60px;
-  transition: stroke-dashoffset 1.45s var(--ease), stroke .3s;
+  filter: drop-shadow(0 0 6px rgba(45, 212, 191, 0.35));
+  transition: stroke-dashoffset 1.6s var(--ease), stroke .3s;
 }
 .stat-value { font-size: 28px; font-weight: 600; line-height: 1; color: var(--ink); letter-spacing: -.02em; }
+.stat-value.is-done { animation: statPop 350ms var(--ease); }
+@keyframes statPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
 .stat p { margin-top: 12px; font-size: 14px; color: var(--muted); }
 
 .meter { height: 6px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
@@ -467,6 +469,17 @@ h3 { font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: -.01e
   display: block; height: 100%; width: 0; border-radius: inherit;
   background: linear-gradient(90deg, var(--accent-deep), var(--accent-bright));
   transition: width 1.4s var(--ease);
+}
+.stat .meter span { position: relative; overflow: hidden; transition: width 1.55s var(--ease); }
+.stat .meter span::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  transform: translateX(-100%);
+  animation: meterSweep 3.2s var(--ease) infinite;
+}
+@keyframes meterSweep {
+  0%, 55% { transform: translateX(-100%); }
+  100% { transform: translateX(120%); }
 }
 .meter-lg { height: 8px; }
 .note { margin-top: 28px; max-width: 760px; color: var(--muted); font-size: 15px; }
@@ -719,7 +732,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
   .main-nav a { padding: 15px 0; font-size: 16px; border-bottom: 1px solid var(--line); border-radius: 0; }
   .main-nav a:hover { background: none; color: var(--accent-bright); }
 
-  .hero-inner, .problem-grid, .about-grid, .audit-grid, .faq-grid, .calc { grid-template-columns: 1fr; }
+  .hero-inner, .problem-grid, .audit-grid, .faq-grid, .calc { grid-template-columns: 1fr; }
   .hero-visual { max-width: 480px; }
   .calc-result { border-left: 0; border-top: 1px solid var(--line); }
   .audit-grid > header { position: static; }
@@ -742,6 +755,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 
 /* Mobile card transform for Budget table — fixes horizontal clipping completely */
 @media (max-width: 720px) {
+  .goal-grid { grid-template-columns: 1fr; }
   .table-wrap {
     overflow-x: visible;
     background: transparent;
@@ -830,4 +844,5 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
   .timeline::before { transform: none; }
   .timeline li::before { transform: none; }
   .draw-icon path, .draw-icon circle, .draw-icon rect { stroke-dashoffset: 0 !important; }
+  .stat .meter span::after { display: none; }
 }

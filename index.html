@@ -15,14 +15,14 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body id="top">
 
 <a class="skip-link" href="#main">Перейти к содержанию</a>
 
-<header class="site-header" id="top">
+<header class="site-header">
   <div class="container header-inner">
     <a href="#top" class="brand" aria-label="Digital Guardian — на главную">
-      <img src="assets/logo.svg" alt="" width="34" height="34">
+      <img src="assets/logo.svg" alt="" width="38" height="38">
       <span class="brand-text">Digital <em>Guardian</em></span>
     </a>
     <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
@@ -93,10 +93,10 @@
 
     <div class="container">
       <dl class="hero-stats">
-        <div><dt data-count="34" data-decimals="0" data-suffix="">34</dt><dd>респондента в&nbsp;опросе</dd></div>
-        <div><dt data-count="4" data-decimals="0" data-suffix="">4</dt><dd>модуля защиты данных</dd></div>
-        <div><dt data-count="94.1" data-decimals="1" data-suffix="%">94,1%</dt><dd>считают защиту данных очень важной</dd></div>
-        <div><dt data-count="360" data-decimals="0" data-suffix="°">360°</dt><dd>контур безопасности — от брони до выезда</dd></div>
+        <div><dt data-count="4" data-decimals="0" data-suffix="">0</dt><dd>модуля защиты данных</dd></div>
+        <div><dt data-count="94.1" data-decimals="1" data-suffix="%">0,0%</dt><dd>считают защиту данных очень важной</dd></div>
+        <div><dt data-count="88.3" data-decimals="1" data-suffix="%">0,0%</dt><dd>выбрали бы отель с усиленной защитой</dd></div>
+        <div><dt data-count="360" data-decimals="0" data-suffix="°">0°</dt><dd>контур безопасности — от брони до выезда</dd></div>
       </dl>
     </div>
   </section>
@@ -112,7 +112,7 @@
 
       <div class="problem-grid">
         <article class="feature-card spotlight reveal">
-          <svg class="icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/></svg>
+          <img src="assets/logo.svg" class="brand-crest" width="52" height="52" alt="">
           <h3>Приватность — главный капитал VIP-гостя</h3>
           <p>В отелях 4–5 звёзд конфиденциальность — такая же часть сервиса, как комфорт номера. Одна утечка способна перечеркнуть репутацию, которую бренд строил годами.</p>
         </article>
@@ -136,31 +136,21 @@
 
   <!-- ABOUT -->
   <section class="section" id="about" aria-labelledby="about-title">
-    <div class="container about-grid">
-      <div class="reveal">
+    <div class="container">
+      <header class="section-head reveal">
         <p class="eyebrow">О проекте</p>
         <h2 id="about-title">Приватность как стандарт сервиса</h2>
         <p class="section-lead">Digital Guardian рассматривает защиту данных не отдельно от гостиничного обслуживания, а как часть единого процесса работы с VIP-гостем.</p>
-        <div class="goal-box">
+      </header>
+      <div class="goal-grid">
+        <article class="goal-box spotlight reveal">
           <h3>Цель</h3>
           <p>Разработать концепцию системы Digital Guardian и демонстрационный веб-сайт для повышения безопасности персональных данных VIP-гостей и совершенствования процесса их заселения.</p>
-        </div>
-        <div class="goal-box">
+        </article>
+        <article class="goal-box spotlight reveal">
           <h3>Гипотеза</h3>
           <p>Комплексная цифровая система повысит конфиденциальность данных VIP-гостей, снизит риск несанкционированного доступа и сделает заселение безопаснее.</p>
-        </div>
-      </div>
-      <div class="reveal">
-        <h3 class="list-title">Задачи проекта</h3>
-        <ol class="task-list">
-          <li>Изучить угрозы и проблемы защиты персональных данных VIP-гостей в гостиницах.</li>
-          <li>Изучить способы безопасной обработки данных и организации VIP-заселения.</li>
-          <li>Разработать концепцию системы Digital Guardian.</li>
-          <li>Разработать демонстрационный веб-сайт системы.</li>
-          <li>Реализовать инструменты оценки рисков: экспресс-аудит и калькулятор.</li>
-          <li>Провести опрос аудитории и проверить разработанное решение.</li>
-          <li>Сформулировать рекомендации по дальнейшему развитию проекта.</li>
-        </ol>
+        </article>
       </div>
     </div>
   </section>
@@ -273,7 +263,7 @@
   <section class="section" id="research" aria-labelledby="research-title">
     <div class="container">
       <header class="section-head reveal">
-        <p class="eyebrow">Полевое исследование · 34 респондента</p>
+        <p class="eyebrow">Полевое исследование · Анонимный опрос</p>
         <h2 id="research-title">Результаты опроса аудитории</h2>
         <p class="section-lead">Анонимный онлайн-опрос о том, насколько гостей отелей беспокоит сохранность их персональных данных.</p>
       </header>
@@ -282,10 +272,11 @@
           <figcaption>Важность защиты данных в отеле</figcaption>
           <div class="stat-gauge">
             <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-orbit" cx="60" cy="60" r="56"></circle>
               <circle class="ring-track" cx="60" cy="60" r="50"></circle>
               <circle class="ring-fill" cx="60" cy="60" r="50" data-ring="94.1"></circle>
             </svg>
-            <div class="stat-value mono" data-count="94.1" data-decimals="1" data-suffix="%">94,1%</div>
+            <div class="stat-value mono" data-count="94.1" data-decimals="1" data-suffix="%">0,0%</div>
           </div>
           <div class="meter"><span data-width="94.1"></span></div>
           <p>считают защиту данных очень важной</p>
@@ -294,10 +285,11 @@
           <figcaption>Беспокойство при заселении</figcaption>
           <div class="stat-gauge">
             <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-orbit" cx="60" cy="60" r="56"></circle>
               <circle class="ring-track" cx="60" cy="60" r="50"></circle>
               <circle class="ring-fill" cx="60" cy="60" r="50" data-ring="85.3"></circle>
             </svg>
-            <div class="stat-value mono" data-count="85.3" data-decimals="1" data-suffix="%">85,3%</div>
+            <div class="stat-value mono" data-count="85.3" data-decimals="1" data-suffix="%">0,0%</div>
           </div>
           <div class="meter"><span data-width="85.3"></span></div>
           <p>тревожатся о своих данных часто или иногда</p>
@@ -306,10 +298,11 @@
           <figcaption>Спрос на усиленную защиту</figcaption>
           <div class="stat-gauge">
             <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-orbit" cx="60" cy="60" r="56"></circle>
               <circle class="ring-track" cx="60" cy="60" r="50"></circle>
               <circle class="ring-fill" cx="60" cy="60" r="50" data-ring="88.3"></circle>
             </svg>
-            <div class="stat-value mono" data-count="88.3" data-decimals="1" data-suffix="%">88,3%</div>
+            <div class="stat-value mono" data-count="88.3" data-decimals="1" data-suffix="%">0,0%</div>
           </div>
           <div class="meter"><span data-width="88.3"></span></div>
           <p>выбрали бы отель с усиленной защитой данных</p>
@@ -640,7 +633,7 @@
   <div class="container footer-inner">
     <div>
       <a href="#top" class="brand brand-footer">
-        <img src="assets/logo.svg" alt="" width="30" height="30">
+        <img src="assets/logo.svg" alt="" width="34" height="34">
         <span class="brand-text">Digital <em>Guardian</em></span>
       </a>
       <p class="footer-note">Колледж туризма и прикладных технологий Санкт-Петербурга<br>Специальность «Гостиничное дело» · Группа 113 · 2026</p>

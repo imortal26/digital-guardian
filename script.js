@@ -44,6 +44,16 @@
     burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
   });
   $$('a', nav).forEach(a => a.addEventListener('click', closeMenu));
+  $$('a[href="#top"]').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      closeMenu();
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    });
+  });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
   document.addEventListener('click', e => {
     if (nav.classList.contains('open') && !nav.contains(e.target) && !burger.contains(e.target)) closeMenu();
@@ -200,7 +210,7 @@
     return numStr + suffix;
   };
 
-  const animateCount = el => {
+  const animateCount = (el, dur = 1400, onComplete) => {
     if (el.dataset.done) return;
     el.dataset.done = '1';
     const target = parseFloat(el.dataset.count);
@@ -208,34 +218,57 @@
     const suffix = el.dataset.suffix ?? '';
     if (reducedMotion) {
       el.textContent = formatCount(target, decimals, suffix);
+      if (onComplete) onComplete();
       return;
     }
     const start = performance.now();
-    const dur = 1400;
     const tick = now => {
       const t = Math.min((now - start) / dur, 1);
       const eased = 1 - Math.pow(1 - t, 3);
       el.textContent = formatCount(target * eased, decimals, suffix);
-      if (t < 1) requestAnimationFrame(tick);
-      else el.textContent = formatCount(target, decimals, suffix);
+      if (t < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = formatCount(target, decimals, suffix);
+        if (onComplete) onComplete();
+      }
     };
     requestAnimationFrame(tick);
   };
 
+  const animateStatCard = card => {
+    if (card.dataset.statDone) return;
+    card.dataset.statDone = '1';
+    const run = () => {
+      $$('[data-count]', card).forEach(el => animateCount(el, 1550, () => {
+        if (!reducedMotion) el.classList.add('is-done');
+      }));
+      $$('[data-width]', card).forEach(bar => { bar.style.width = bar.dataset.width + '%'; });
+      $$('[data-ring]', card).forEach(ring => {
+        const pct = parseFloat(ring.dataset.ring);
+        ring.style.strokeDashoffset = (RING_C * (1 - pct / 100)).toFixed(2);
+      });
+    };
+    if (reducedMotion) run();
+    else requestAnimationFrame(run);
+  };
+
   const revealElement = el => {
     el.classList.add('visible');
-    $$('[data-count]', el).forEach(animateCount);
-    $$('[data-width]', el).forEach(bar => { bar.style.width = bar.dataset.width + '%'; });
-    $$('[data-ring]', el).forEach(ring => {
-      const pct = parseFloat(ring.dataset.ring);
-      ring.style.strokeDashoffset = (RING_C * (1 - pct / 100)).toFixed(2);
-    });
-    $$('.draw-icon', el).forEach(svg => {
-      $$('path, circle, rect', svg).forEach((shape, idx) => {
-        shape.style.transitionDelay = (idx * 110) + 'ms';
-        shape.style.strokeDashoffset = '0';
+    if (!el.classList.contains('stat')) {
+      $$('[data-count]', el).forEach(elCount => animateCount(elCount, 1400));
+      $$('[data-width]', el).forEach(bar => { bar.style.width = bar.dataset.width + '%'; });
+      $$('[data-ring]', el).forEach(ring => {
+        const pct = parseFloat(ring.dataset.ring);
+        ring.style.strokeDashoffset = (RING_C * (1 - pct / 100)).toFixed(2);
       });
-    });
+      $$('.draw-icon', el).forEach(svg => {
+        $$('path, circle, rect', svg).forEach((shape, idx) => {
+          shape.style.transitionDelay = (idx * 110) + 'ms';
+          shape.style.strokeDashoffset = '0';
+        });
+      });
+    }
   };
 
   // Hero stats are inside .hero outside .reveal cards — trigger cleanly on reveal/load
@@ -243,7 +276,8 @@
 
   if (reducedMotion) {
     $$('.reveal').forEach(revealElement);
-    if (heroStats) $$('[data-count]', heroStats).forEach(animateCount);
+    $$('.stat').forEach(animateStatCard);
+    if (heroStats) $$('[data-count]', heroStats).forEach(el => animateCount(el, 0));
   } else {
     const revealer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -265,11 +299,21 @@
       }
     });
 
+    const statMargin = window.innerHeight < 560 ? '0px 0px -20px 0px' : '0px 0px -85px 0px';
+    const statObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        animateStatCard(entry.target);
+        statObs.unobserve(entry.target);
+      });
+    }, { threshold: 0.38, rootMargin: statMargin });
+    $$('.stat').forEach(stat => statObs.observe(stat));
+
     if (heroStats) {
       const statsObs = new IntersectionObserver(entries => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) return;
-          $$('[data-count]', heroStats).forEach(animateCount);
+          $$('[data-count]', heroStats).forEach(el => animateCount(el, 1400));
           statsObs.unobserve(heroStats);
         });
       }, { threshold: 0.1 });
