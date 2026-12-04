@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Digital Guardian — защита данных и безопасное заселение VIP-гостей</title>
+  <meta name="description" content="Digital Guardian — концепция системы цифровой защиты персональных данных и конфиденциального заселения VIP-гостей премиальных отелей Санкт-Петербурга. Индивидуальный проект КТиПТ СПб, 2026.">
+  <meta name="theme-color" content="#141A2A">
+  <meta property="og:title" content="Digital Guardian">
+  <meta property="og:description" content="Система цифровой защиты данных и безопасного заселения VIP-гостей премиальных отелей.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Перейти к содержанию</a>
+
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a href="#top" class="brand" aria-label="Digital Guardian — на главную">
+      <img src="assets/logo.svg" alt="" width="34" height="34">
+      <span class="brand-text">Digital <em>Guardian</em></span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+      <a href="#problem">Проблема</a>
+      <a href="#solution">Решение</a>
+      <a href="#research">Исследование</a>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#audit">Аудит</a>
+      <a href="#team">Команда</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="#survey" class="btn btn-gold btn-sm header-cta">Пройти опрос</a>
+    <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-copy reveal">
+        <p class="eyebrow eyebrow-light">Индивидуальный проект · КТиПТ СПб · Группа 113</p>
+        <h1 id="hero-title">Digital Guardian</h1>
+        <p class="hero-sub">Система цифровой защиты персональных данных и&nbsp;безопасного заселения VIP-гостей премиальных отелей Санкт-Петербурга</p>
+        <div class="hero-ctas">
+          <a href="#audit" class="btn btn-gold" id="heroAuditBtn">Проверить свой отель</a>
+          <a href="#solution" class="btn btn-ghost" id="heroSolutionBtn">Смотреть концепцию</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-hidden="true">
+        <div class="guest-card">
+          <div class="gc-head">
+            <span class="gc-label">Карточка гостя · PMS</span>
+            <span class="gc-status"><i></i>Защищено</span>
+          </div>
+          <div class="gc-row">
+            <span>Гость</span>
+            <span class="gc-swap"><s>Иванов&nbsp;А.&nbsp;С.</s><b>DG-4827</b></span>
+          </div>
+          <div class="gc-row"><span>Паспорт</span><span class="mono">•••• ••••••</span></div>
+          <div class="gc-row"><span>Номер</span><span class="mono">Suite · 7 этаж</span></div>
+          <div class="gc-row"><span>Доступ к анкете</span><span>Персональный менеджер</span></div>
+          <div class="gc-row"><span>Хранение</span><span>Локальный сервер отеля</span></div>
+          <div class="gc-bar"><span style="--w:96%"></span></div>
+          <div class="gc-foot">Псевдонимизация выполнена · 152-ФЗ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <dl class="hero-stats">
+        <div><dt>34</dt><dd>респондента в&nbsp;опросе</dd></div>
+        <div><dt>4</dt><dd>модуля защиты данных</dd></div>
+        <div><dt>94,1%</dt><dd>считают защиту данных очень важной</dd></div>
+        <div><dt>360°</dt><dd>контур безопасности — от брони до выезда</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="section" id="problem" aria-labelledby="problem-title">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Контекст отрасли</p>
+        <h2 id="problem-title">Цена утечки в премиальном сегменте</h2>
+        <p class="section-lead">Отель ежедневно работает с паспортными данными, маршрутами, платежами и личными предпочтениями гостей. Для VIP-гостя разглашение даже факта проживания — это прямой ущерб, а для отеля — потеря доверия ключевых клиентов.</p>
+      </header>
+
+      <div class="problem-grid">
+        <article class="feature-dark reveal">
+          <svg class="icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/></svg>
+          <h3>Приватность — главный капитал VIP-гостя</h3>
+          <p>В отелях 4–5 звёзд конфиденциальность — такая же часть сервиса, как комфорт номера. Одна утечка способна перечеркнуть репутацию, которую бренд строил годами.</p>
+        </article>
+        <ol class="risk-list">
+          <li class="reveal">
+            <span class="risk-num">01</span>
+            <div><h3>Высокая чувствительность данных</h3><p>Паспорта, маршруты, предпочтения и платежи VIP-персон — ценная цель для злоумышленников и папарацци.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="risk-num">02</span>
+            <div><h3>Уязвимость стойки ресепшн</h3><p>Открытые экраны, общие терминалы и передача документов в публичной зоне лобби.</p></div>
+          </li>
+          <li class="reveal">
+            <span class="risk-num">03</span>
+            <div><h3>Общая сеть и облачные сервисы</h3><p>Единый гостевой Wi-Fi и хранение анкет у сторонних провайдеров расширяют поверхность атаки.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section section-alt" id="about" aria-labelledby="about-title">
+    <div class="container about-grid">
+      <div class="reveal">
+        <p class="eyebrow">О проекте</p>
+        <h2 id="about-title">Приватность как стандарт сервиса</h2>
+        <p class="section-lead">Digital Guardian рассматривает защиту данных не отдельно от гостиничного обслуживания, а как часть единого процесса работы с VIP-гостем.</p>
+        <div class="goal-box">
+          <h3>Цель</h3>
+          <p>Разработать концепцию системы Digital Guardian и демонстрационный веб-сайт для повышения безопасности персональных данных VIP-гостей и совершенствования процесса их заселения.</p>
+        </div>
+        <div class="goal-box">
+          <h3>Гипотеза</h3>
+          <p>Комплексная цифровая система повысит конфиденциальность данных VIP-гостей, снизит риск несанкционированного доступа и сделает заселение безопаснее.</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <h3 class="list-title">Задачи проекта</h3>
+        <ol class="task-list">
+          <li>Изучить угрозы и проблемы защиты персональных данных VIP-гостей в гостиницах.</li>
+          <li>Изучить способы безопасной обработки данных и организации VIP-заселения.</li>
+          <li>Разработать концепцию системы Digital Guardian.</li>
+          <li>Разработать демонстрационный веб-сайт системы.</li>
+          <li>Реализовать инструменты оценки рисков: экспресс-аудит и калькулятор.</li>
+          <li>Провести опрос аудитории и проверить разработанное решение.</li>
+          <li>Сформулировать рекомендации по дальнейшему развитию проекта.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="section" id="solution" aria-labelledby="solution-title">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Архитектура решения</p>
+        <h2 id="solution-title">Четыре уровня защиты данных</h2>
+        <p class="section-lead">Модули работают совместно и закрывают уязвимости на каждом этапе пребывания гостя.</p>
+      </header>
+
+      <div class="modules">
+        <article class="module reveal">
+          <span class="module-idx">01</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5"/><path d="M16 11l2 2 4-4"/></svg>
+          <h3>Закрытое VIP-заселение</h3>
+          <p>Регистрация в приватной лаунж-зоне или в номере — без очередей, открытых экранов и посторонних глаз.</p>
+        </article>
+        <article class="module reveal">
+          <span class="module-idx">02</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg>
+          <h3>Локальное хранение данных</h3>
+          <p>Анкеты VIP-гостей хранятся в зашифрованной базе на сервере отеля и не передаются в публичные облачные сервисы.</p>
+        </article>
+        <article class="module reveal">
+          <span class="module-idx">03</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M5 21v-4h14v4M12 7a2 2 0 1 0 0 .01M5 17v-3h14v3"/><path d="M12 9v5"/></svg>
+          <h3>Защита сетевого периметра</h3>
+          <p>Сегментация сети (VLAN, межсетевой экран): гостевой Wi-Fi изолирован от служебных терминалов и систем отеля.</p>
+        </article>
+        <article class="module reveal">
+          <span class="module-idx">04</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M8.5 11l1.8 1.8L14 9"/></svg>
+          <h3>Аудит и оценка рисков</h3>
+          <p>Быстрая диагностика уязвимостей номера, сети и процедур перед заездом значимой персоны.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section section-dark" id="process" aria-labelledby="process-title">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow eyebrow-light">Клиентский путь</p>
+        <h2 id="process-title">Алгоритм конфиденциального заезда</h2>
+      </header>
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="step-num">01</span>
+          <h3>Предварительный аудит</h3>
+          <p>Проверка защищённости номера и каналов связи до прибытия гостя.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">02</span>
+          <h3>Псевдонимизация</h3>
+          <p>ФИО заменяется кодовым идентификатором в общей базе отеля (PMS).</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">03</span>
+          <h3>Приватный чек-ин</h3>
+          <p>Оформление в закрытой лаунж-зоне на защищённом планшете менеджера.</p>
+        </li>
+        <li class="step reveal">
+          <span class="step-num">04</span>
+          <h3>Контроль доступа</h3>
+          <p>Полная анкета доступна только персональному менеджеру, каждое обращение фиксируется в журнале.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- COMPARISON -->
+  <section class="section" id="compare" aria-labelledby="compare-title">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Новизна подхода</p>
+        <h2 id="compare-title">От формальной защиты — к единой системе</h2>
+      </header>
+      <div class="compare">
+        <div class="compare-col reveal">
+          <h3 class="compare-title">Традиционный подход</h3>
+          <ul>
+            <li><b>Разрозненность.</b> Информационная безопасность существует отдельно от сервиса.</li>
+            <li><b>Открытость.</b> Общие терминалы и бумажные документы на стойке регистрации.</li>
+            <li><b>Реактивность.</b> Проблемы устраняются уже после утечки.</li>
+          </ul>
+        </div>
+        <div class="compare-col compare-col-accent reveal">
+          <h3 class="compare-title">Подход Digital Guardian</h3>
+          <ul>
+            <li><b>Синтез.</b> Кибербезопасность встроена в стандарты обслуживания.</li>
+            <li><b>Изоляция.</b> Локальный защищённый контур для VIP-анкет.</li>
+            <li><b>Превентивность.</b> Оценка рисков — до приезда гостя.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+  <section class="section section-alt" id="research" aria-labelledby="research-title">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Полевое исследование · 34 респондента</p>
+        <h2 id="research-title">Результаты опроса аудитории</h2>
+        <p class="section-lead">Анонимный онлайн-опрос о том, насколько гостей отелей беспокоит сохранность их персональных данных.</p>
+      </header>
+      <div class="stats">
+        <figure class="stat reveal">
+          <figcaption>Важность защиты данных в отеле</figcaption>
+          <div class="stat-value" data-count="94.1">0</div>
+          <div class="meter"><span data-width="94.1"></span></div>
+          <p>считают защиту данных очень важной</p>
+        </figure>
+        <figure class="stat reveal">
+          <figcaption>Беспокойство при заселении</figcaption>
+          <div class="stat-value" data-count="85.3">0</div>
+          <div class="meter"><span data-width="85.3"></span></div>
+          <p>тревожатся о своих данных часто или иногда</p>
+        </figure>
+        <figure class="stat reveal">
+          <figcaption>Спрос на усиленную защиту</figcaption>
+          <div class="stat-value" data-count="88.3">0</div>
+          <div class="meter"><span data-width="88.3"></span></div>
+          <p>выбрали бы отель с усиленной защитой данных</p>
+        </figure>
+      </div>
+      <p class="note reveal">Вывод: большинство опрошенных подтверждают запрос на конфиденциальность — это поддерживает гипотезу проекта о востребованности комплексной защиты данных в гостиничном сервисе.</p>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="section" id="calculator" aria-labelledby="calc-title">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Экономическая модель</p>
+        <h2 id="calc-title">Калькулятор окупаемости</h2>
+        <p class="section-lead">Оцените дополнительную выручку отеля от услуги «защищённого проживания» в номерах высокой категории.</p>
+      </header>
+
+      <div class="calc reveal">
+        <form class="calc-form" id="calcForm" onsubmit="return false">
+          <div class="field">
+            <label for="rooms">Номеров высокой категории <output id="roomsOut">24</output></label>
+            <input type="range" id="rooms" min="5" max="100" step="1" value="24">
+          </div>
+          <div class="field">
+            <label for="rate">Средний тариф за ночь, ₽</label>
+            <input type="number" id="rate" min="1000" step="500" value="15000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="occupancy">Средняя загрузка <output id="occOut">65%</output></label>
+            <input type="range" id="occupancy" min="10" max="100" step="1" value="65">
+          </div>
+          <div class="field">
+            <label for="markup">Надбавка к тарифу за защиту <output id="markupOut">5%</output></label>
+            <input type="range" id="markup" min="1" max="20" step="1" value="5">
+          </div>
+          <div class="field">
+            <label for="share">Доля гостей, выбравших услугу <output id="shareOut">30%</output></label>
+            <input type="range" id="share" min="5" max="100" step="5" value="30">
+          </div>
+          <div class="field">
+            <label for="capex">Стоимость внедрения, ₽</label>
+            <input type="number" id="capex" min="0" step="10000" value="350000" inputmode="numeric">
+          </div>
+          <p class="formula" id="formula"></p>
+        </form>
+
+        <div class="calc-result" aria-live="polite">
+          <div class="res">
+            <span class="res-label">Доп. выручка в месяц</span>
+            <span class="res-value" id="resMonth">—</span>
+          </div>
+          <div class="res">
+            <span class="res-label">Доп. выручка в год</span>
+            <span class="res-value" id="resYear">—</span>
+          </div>
+          <div class="res res-main">
+            <span class="res-label">Срок окупаемости</span>
+            <span class="res-value" id="resPayback">—</span>
+          </div>
+          <p class="disclaimer">Ориентировочная оценка до вычета налогов и расходов на обслуживание. Реальный эффект зависит от спроса, сезонности и доли гостей, выбравших услугу.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUDGET -->
+  <section class="section section-alt" id="budget" aria-labelledby="budget-title">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Экономическое обоснование</p>
+        <h2 id="budget-title">Смета пилотного внедрения в бутик-отель</h2>
+        <p class="section-lead">Расчёт для отеля на 30–50 номеров. Это стоимость внедрения системы в отеле, а не затраты на учебный проект.</p>
+      </header>
+      <div class="table-wrap reveal">
+        <table class="budget">
+          <thead>
+            <tr><th scope="col">Статья затрат</th><th scope="col">Состав и назначение</th><th scope="col" class="num">Стоимость</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Сетевой периметр</td><td>Межсетевой экран и VLAN — изоляция гостевого Wi-Fi от сети отеля</td><td class="num">85&nbsp;000&nbsp;₽</td></tr>
+            <tr><td>Локальный сервер VIP</td><td>Изолированная база данных, шифрование анкет без выхода в облако</td><td class="num">120&nbsp;000&nbsp;₽</td></tr>
+            <tr><td>Зона приватного чек-ина</td><td>Защищённый планшет менеджера и сканер паспортов</td><td class="num">65&nbsp;000&nbsp;₽</td></tr>
+            <tr><td>Внедрение и обучение</td><td>Аудит по 152-ФЗ «О персональных данных», инструктаж персонала</td><td class="num">80&nbsp;000&nbsp;₽</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td>Итого</td><td>Полный цикл пилотного внедрения</td><td class="num">350&nbsp;000&nbsp;₽</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIT -->
+  <section class="section" id="audit" aria-labelledby="audit-title">
+    <div class="container audit-grid">
+      <header class="reveal">
+        <p class="eyebrow">Экспресс-аудит</p>
+        <h2 id="audit-title">Проверьте уязвимость отеля за&nbsp;1&nbsp;минуту</h2>
+        <p class="section-lead">Ответьте на пять вопросов — система оценит уровень защиты и подскажет, с чего начать.</p>
+      </header>
+
+      <form class="audit reveal" id="auditForm">
+        <fieldset>
+          <legend>1. Как устроен гостевой Wi-Fi?</legend>
+          <label><input type="radio" name="q1" value="2" required> Изолирован от служебной сети (VLAN)</label>
+          <label><input type="radio" name="q1" value="1"> Отдельная сеть, но без сегментации</label>
+          <label><input type="radio" name="q1" value="0"> Одна общая сеть для гостей и персонала</label>
+        </fieldset>
+        <fieldset>
+          <legend>2. Где хранятся анкеты VIP-гостей?</legend>
+          <label><input type="radio" name="q2" value="2" required> Зашифрованно на локальном сервере отеля</label>
+          <label><input type="radio" name="q2" value="1"> В общей PMS без отдельной защиты</label>
+          <label><input type="radio" name="q2" value="0"> В облаке стороннего сервиса или на бумаге</label>
+        </fieldset>
+        <fieldset>
+          <legend>3. Как проходит заселение VIP-гостя?</legend>
+          <label><input type="radio" name="q3" value="2" required> В приватной зоне или в номере</label>
+          <label><input type="radio" name="q3" value="1"> На стойке, но вне очереди</label>
+          <label><input type="radio" name="q3" value="0"> На общей стойке, документы на виду</label>
+        </fieldset>
+        <fieldset>
+          <legend>4. Кто из сотрудников видит полную анкету гостя?</legend>
+          <label><input type="radio" name="q4" value="2" required> Только персональный менеджер</label>
+          <label><input type="radio" name="q4" value="1"> Сотрудники службы приёма</label>
+          <label><input type="radio" name="q4" value="0"> Любой сотрудник с доступом к PMS</label>
+        </fieldset>
+        <fieldset>
+          <legend>5. Проходит ли персонал обучение по 152-ФЗ?</legend>
+          <label><input type="radio" name="q5" value="2" required> Да, регулярно</label>
+          <label><input type="radio" name="q5" value="1"> Только при приёме на работу</label>
+          <label><input type="radio" name="q5" value="0"> Нет</label>
+        </fieldset>
+        <button type="submit" class="btn btn-dark" id="auditSubmit">Получить результат</button>
+
+        <div class="audit-result" id="auditResult" hidden>
+          <div class="ar-head">
+            <span class="ar-score" id="arScore">0/10</span>
+            <span class="ar-level" id="arLevel"></span>
+          </div>
+          <div class="meter meter-lg"><span id="arMeter"></span></div>
+          <p id="arText"></p>
+          <ul id="arTips" class="ar-tips"></ul>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- SURVEY CTA -->
+  <section class="section section-dark cta-survey" id="survey" aria-labelledby="survey-title">
+    <div class="container cta-inner reveal">
+      <div>
+        <p class="eyebrow eyebrow-light">Анонимный опрос</p>
+        <h2 id="survey-title">Помогите сделать отели безопаснее</h2>
+        <p>Пройдите короткое анкетирование о защите персональных данных гостей — это займёт около двух минут.</p>
+      </div>
+      <a href="https://forms.gle/xtH3EbgmmN2rxQ2H8" target="_blank" rel="noopener" class="btn btn-gold" id="surveyBtn">Пройти анкетирование ↗</a>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section" id="team" aria-labelledby="team-title">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow">Распределение ролей</p>
+        <h2 id="team-title">Команда проекта</h2>
+      </header>
+      <div class="team">
+        <article class="member reveal">
+          <span class="avatar">ПА</span>
+          <h3>Пронин Андрей</h3>
+          <p class="role">Лидер проекта, координатор</p>
+          <p>Организация работы команды, распределение задач, контроль сроков и архитектура концепции.</p>
+        </article>
+        <article class="member reveal">
+          <span class="avatar">КМ</span>
+          <h3>Корепанов Марк</h3>
+          <p class="role">Доводчик, технический специалист</p>
+          <p>Разработка и наполнение веб-сайта, реализация интерактивных инструментов.</p>
+        </article>
+        <article class="member reveal">
+          <span class="avatar">ХИ</span>
+          <h3>Хохлов Иван</h3>
+          <p class="role">Координатор, разведчик</p>
+          <p>Поиск и анализ информации, изучение существующих решений, координация участников.</p>
+        </article>
+        <article class="member reveal">
+          <span class="avatar">НБ</span>
+          <h3>Никитин Богдан</h3>
+          <p class="role">Критик, аналитик</p>
+          <p>Оценка рисков, выявление недостатков и тестирование прототипа.</p>
+        </article>
+      </div>
+
+      <h3 class="list-title reveal" id="plan">Календарный план</h3>
+      <ol class="timeline reveal">
+        <li><span>Октябрь</span><p>Анализ угроз для данных VIP-гостей и способов безопасной обработки данных</p></li>
+        <li><span>Октябрь–ноябрь</span><p>Разработка концепции и структуры Digital Guardian, опрос аудитории</p></li>
+        <li><span>Ноябрь</span><p>Разработка и наполнение демонстрационного веб-сайта</p></li>
+        <li><span>Ноябрь–декабрь</span><p>Реализация и проверка функций, исправление ошибок</p></li>
+        <li><span>До 31 декабря</span><p>Итоговые материалы, рекомендации и защита проекта</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+    <div class="container faq-grid">
+      <header class="reveal">
+        <p class="eyebrow">Вопросы и ответы</p>
+        <h2 id="faq-title">Что важно знать о Digital Guardian</h2>
+      </header>
+      <div class="faq reveal">
+        <details>
+          <summary>Что такое Digital Guardian?</summary>
+          <p>Это концепция комплексной системы цифровой безопасности для премиальных отелей: закрытое заселение, локальное хранение данных, защита сетевого периметра и регулярная оценка рисков.</p>
+        </details>
+        <details>
+          <summary>Это готовый коммерческий продукт?</summary>
+          <p>Нет. Это учебный исследовательский проект: сайт демонстрирует концепцию и инструменты оценки рисков. Для реального внедрения нужны техническое проектирование и испытания.</p>
+        </details>
+        <details>
+          <summary>Что такое псевдонимизация?</summary>
+          <p>Замена ФИО гостя на кодовый идентификатор в общей базе отеля. Сотрудники, которым не нужны реальные данные, видят только код, а полная анкета доступна ограниченному кругу лиц.</p>
+        </details>
+        <details>
+          <summary>Как проект связан с законодательством?</summary>
+          <p>Меры Digital Guardian опираются на требования Федерального закона № 152-ФЗ «О персональных данных»: ограничение доступа, защита при хранении и обучение персонала.</p>
+        </details>
+        <details>
+          <summary>Как считает калькулятор окупаемости?</summary>
+          <p>Номера × тариф × загрузка × 30 дней × надбавка за защиту × доля гостей, выбравших услугу. Срок окупаемости — стоимость внедрения, делённая на дополнительную выручку в месяц. Результат ориентировочный и не является финансовой гарантией.</p>
+        </details>
+        <details>
+          <summary>Сохраняются ли ответы экспресс-аудита?</summary>
+          <p>Нет. Расчёт выполняется прямо в браузере, ответы никуда не отправляются.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="section section-dark" id="results" aria-labelledby="results-title">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="eyebrow eyebrow-light">Выводы и развитие</p>
+        <h2 id="results-title">Итоги проекта</h2>
+      </header>
+      <div class="compare compare-dark">
+        <div class="compare-col reveal">
+          <h3 class="compare-title">Практический результат</h3>
+          <p>Разработаны концепция защиты данных VIP-гостей, алгоритм конфиденциального заезда, демонстрационный сайт с инструментами оценки рисков и смета пилотного внедрения.</p>
+        </div>
+        <div class="compare-col reveal">
+          <h3 class="compare-title">Вектор развития</h3>
+          <p>Интеграция с PMS (системами управления отелем), пилотное тестирование в отеле Санкт-Петербурга и адаптация концепции под сетевые гостиницы.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <a href="#top" class="brand brand-footer">
+        <img src="assets/logo.svg" alt="" width="30" height="30">
+        <span class="brand-text">Digital <em>Guardian</em></span>
+      </a>
+      <p class="footer-note">Колледж туризма и прикладных технологий Санкт-Петербурга<br>Специальность «Гостиничное дело» · Группа 113 · 2026</p>
+    </div>
+    <nav class="footer-nav" aria-label="Навигация в подвале">
+      <a href="#solution">Решение</a>
+      <a href="#research">Исследование</a>
+      <a href="#calculator">Калькулятор</a>
+      <a href="#audit">Аудит</a>
+      <a href="#team">Команда</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Digital Guardian. Учебный проект, не является коммерческим предложением.</span>
+    <a href="#top">Наверх ↑</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
