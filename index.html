@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Digital Guardian — защита данных и безопасное заселение VIP-гостей</title>
   <meta name="description" content="Digital Guardian — концепция системы цифровой защиты персональных данных и конфиденциального заселения VIP-гостей премиальных отелей Санкт-Петербурга. Индивидуальный проект КТиПТ СПб, 2026.">
-  <meta name="theme-color" content="#141A2A">
+  <meta name="theme-color" content="#070B12">
   <meta property="og:title" content="Digital Guardian">
   <meta property="og:description" content="Система цифровой защиты данных и безопасного заселения VIP-гостей премиальных отелей.">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -34,11 +34,12 @@
       <a href="#team">Команда</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a href="#survey" class="btn btn-gold btn-sm header-cta">Пройти опрос</a>
+    <a href="#survey" class="btn btn-accent btn-sm header-cta">Пройти опрос</a>
     <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
       <span></span><span></span><span></span>
     </button>
   </div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 </header>
 
 <main id="main">
@@ -47,47 +48,61 @@
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-inner">
       <div class="hero-copy reveal">
-        <p class="eyebrow eyebrow-light">Индивидуальный проект · КТиПТ СПб · Группа 113</p>
+        <p class="eyebrow">Индивидуальный проект · КТиПТ СПб · Группа 113</p>
         <h1 id="hero-title">Digital Guardian</h1>
         <p class="hero-sub">Система цифровой защиты персональных данных и&nbsp;безопасного заселения VIP-гостей премиальных отелей Санкт-Петербурга</p>
         <div class="hero-ctas">
-          <a href="#audit" class="btn btn-gold" id="heroAuditBtn">Проверить свой отель</a>
+          <a href="#audit" class="btn btn-accent" id="heroAuditBtn">Проверить свой отель</a>
           <a href="#solution" class="btn btn-ghost" id="heroSolutionBtn">Смотреть концепцию</a>
         </div>
       </div>
 
-      <div class="hero-visual reveal" aria-hidden="true">
-        <div class="guest-card">
+      <div class="hero-visual reveal">
+        <div class="guest-card" id="guestCard">
+          <div class="gc-scan" id="gcScan" aria-hidden="true"></div>
           <div class="gc-head">
-            <span class="gc-label">Карточка гостя · PMS</span>
-            <span class="gc-status"><i></i>Защищено</span>
+            <span class="gc-label mono">Карточка гостя · PMS</span>
+            <div class="gc-head-right">
+              <span class="gc-status" id="gcStatus"><i></i><span>Защищено</span></span>
+              <svg class="gc-radar" viewBox="0 0 32 32" aria-hidden="true">
+                <circle class="gc-radar-base" cx="16" cy="16" r="13"></circle>
+                <circle class="gc-radar-arc" cx="16" cy="16" r="13"></circle>
+                <path class="gc-radar-shield" d="M16 9.5 11 11.4v3.8c0 3.2 2.1 5.5 5 6.6 2.9-1.1 5-3.4 5-6.6v-3.8L16 9.5Z"></path>
+              </svg>
+            </div>
           </div>
           <div class="gc-row">
             <span>Гость</span>
-            <span class="gc-swap"><s>Иванов&nbsp;А.&nbsp;С.</s><b>DG-4827</b></span>
+            <span class="mono gc-cipher" id="gcGuest">DG-4827</span>
           </div>
-          <div class="gc-row"><span>Паспорт</span><span class="mono">•••• ••••••</span></div>
+          <div class="gc-row">
+            <span>Паспорт</span>
+            <span class="mono gc-cipher" id="gcPass">•••• ••••••</span>
+          </div>
           <div class="gc-row"><span>Номер</span><span class="mono">Suite · 7 этаж</span></div>
           <div class="gc-row"><span>Доступ к анкете</span><span>Персональный менеджер</span></div>
           <div class="gc-row"><span>Хранение</span><span>Локальный сервер отеля</span></div>
-          <div class="gc-bar"><span style="--w:96%"></span></div>
-          <div class="gc-foot">Псевдонимизация выполнена · 152-ФЗ</div>
+          <div class="gc-bar"><span id="gcBarFill" style="--w:96%"></span></div>
+          <div class="gc-foot-row">
+            <span class="gc-foot mono" id="gcFootText">Псевдонимизация выполнена · 152-ФЗ</span>
+            <button type="button" class="gc-toggle" id="toggleMaskBtn" aria-pressed="true">Показать исходные данные</button>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="container">
       <dl class="hero-stats">
-        <div><dt>34</dt><dd>респондента в&nbsp;опросе</dd></div>
-        <div><dt>4</dt><dd>модуля защиты данных</dd></div>
-        <div><dt>94,1%</dt><dd>считают защиту данных очень важной</dd></div>
-        <div><dt>360°</dt><dd>контур безопасности — от брони до выезда</dd></div>
+        <div><dt data-count="34" data-decimals="0" data-suffix="">34</dt><dd>респондента в&nbsp;опросе</dd></div>
+        <div><dt data-count="4" data-decimals="0" data-suffix="">4</dt><dd>модуля защиты данных</dd></div>
+        <div><dt data-count="94.1" data-decimals="1" data-suffix="%">94,1%</dt><dd>считают защиту данных очень важной</dd></div>
+        <div><dt data-count="360" data-decimals="0" data-suffix="°">360°</dt><dd>контур безопасности — от брони до выезда</dd></div>
       </dl>
     </div>
   </section>
 
   <!-- PROBLEM -->
-  <section class="section" id="problem" aria-labelledby="problem-title">
+  <section class="section section-alt" id="problem" aria-labelledby="problem-title">
     <div class="container">
       <header class="section-head reveal">
         <p class="eyebrow">Контекст отрасли</p>
@@ -96,22 +111,22 @@
       </header>
 
       <div class="problem-grid">
-        <article class="feature-dark reveal">
+        <article class="feature-card spotlight reveal">
           <svg class="icon-lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/></svg>
           <h3>Приватность — главный капитал VIP-гостя</h3>
           <p>В отелях 4–5 звёзд конфиденциальность — такая же часть сервиса, как комфорт номера. Одна утечка способна перечеркнуть репутацию, которую бренд строил годами.</p>
         </article>
         <ol class="risk-list">
           <li class="reveal">
-            <span class="risk-num">01</span>
+            <span class="risk-num mono">01</span>
             <div><h3>Высокая чувствительность данных</h3><p>Паспорта, маршруты, предпочтения и платежи VIP-персон — ценная цель для злоумышленников и папарацци.</p></div>
           </li>
           <li class="reveal">
-            <span class="risk-num">02</span>
+            <span class="risk-num mono">02</span>
             <div><h3>Уязвимость стойки ресепшн</h3><p>Открытые экраны, общие терминалы и передача документов в публичной зоне лобби.</p></div>
           </li>
           <li class="reveal">
-            <span class="risk-num">03</span>
+            <span class="risk-num mono">03</span>
             <div><h3>Общая сеть и облачные сервисы</h3><p>Единый гостевой Wi-Fi и хранение анкет у сторонних провайдеров расширяют поверхность атаки.</p></div>
           </li>
         </ol>
@@ -120,7 +135,7 @@
   </section>
 
   <!-- ABOUT -->
-  <section class="section section-alt" id="about" aria-labelledby="about-title">
+  <section class="section" id="about" aria-labelledby="about-title">
     <div class="container about-grid">
       <div class="reveal">
         <p class="eyebrow">О проекте</p>
@@ -151,7 +166,7 @@
   </section>
 
   <!-- SOLUTION -->
-  <section class="section" id="solution" aria-labelledby="solution-title">
+  <section class="section section-alt" id="solution" aria-labelledby="solution-title">
     <div class="container">
       <header class="section-head reveal">
         <p class="eyebrow">Архитектура решения</p>
@@ -160,27 +175,27 @@
       </header>
 
       <div class="modules">
-        <article class="module reveal">
-          <span class="module-idx">01</span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5"/><path d="M16 11l2 2 4-4"/></svg>
+        <article class="module spotlight reveal">
+          <span class="module-idx mono">01</span>
+          <svg class="icon draw-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c.6-3.6 3-5.5 6-5.5s5.4 1.9 6 5.5"/><path d="M16 11l2 2 4-4"/></svg>
           <h3>Закрытое VIP-заселение</h3>
           <p>Регистрация в приватной лаунж-зоне или в номере — без очередей, открытых экранов и посторонних глаз.</p>
         </article>
-        <article class="module reveal">
-          <span class="module-idx">02</span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg>
+        <article class="module spotlight reveal">
+          <span class="module-idx mono">02</span>
+          <svg class="icon draw-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.5M8 17h.5"/></svg>
           <h3>Локальное хранение данных</h3>
           <p>Анкеты VIP-гостей хранятся в зашифрованной базе на сервере отеля и не передаются в публичные облачные сервисы.</p>
         </article>
-        <article class="module reveal">
-          <span class="module-idx">03</span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M5 21v-4h14v4M12 7a2 2 0 1 0 0 .01M5 17v-3h14v3"/><path d="M12 9v5"/></svg>
+        <article class="module spotlight reveal">
+          <span class="module-idx mono">03</span>
+          <svg class="icon draw-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M5 21v-4h14v4M12 7a2 2 0 1 0 0 .01M5 17v-3h14v3"/><path d="M12 9v5"/></svg>
           <h3>Защита сетевого периметра</h3>
           <p>Сегментация сети (VLAN, межсетевой экран): гостевой Wi-Fi изолирован от служебных терминалов и систем отеля.</p>
         </article>
-        <article class="module reveal">
-          <span class="module-idx">04</span>
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M8.5 11l1.8 1.8L14 9"/></svg>
+        <article class="module spotlight reveal">
+          <span class="module-idx mono">04</span>
+          <svg class="icon draw-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M8.5 11l1.8 1.8L14 9"/></svg>
           <h3>Аудит и оценка рисков</h3>
           <p>Быстрая диагностика уязвимостей номера, сети и процедур перед заездом значимой персоны.</p>
         </article>
@@ -189,55 +204,61 @@
   </section>
 
   <!-- PROCESS -->
-  <section class="section section-dark" id="process" aria-labelledby="process-title">
+  <section class="section" id="process" aria-labelledby="process-title">
     <div class="container">
       <header class="section-head reveal">
-        <p class="eyebrow eyebrow-light">Клиентский путь</p>
+        <p class="eyebrow">Клиентский путь</p>
         <h2 id="process-title">Алгоритм конфиденциального заезда</h2>
       </header>
-      <ol class="steps">
-        <li class="step reveal">
-          <span class="step-num">01</span>
-          <h3>Предварительный аудит</h3>
-          <p>Проверка защищённости номера и каналов связи до прибытия гостя.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-num">02</span>
-          <h3>Псевдонимизация</h3>
-          <p>ФИО заменяется кодовым идентификатором в общей базе отеля (PMS).</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-num">03</span>
-          <h3>Приватный чек-ин</h3>
-          <p>Оформление в закрытой лаунж-зоне на защищённом планшете менеджера.</p>
-        </li>
-        <li class="step reveal">
-          <span class="step-num">04</span>
-          <h3>Контроль доступа</h3>
-          <p>Полная анкета доступна только персональному менеджеру, каждое обращение фиксируется в журнале.</p>
-        </li>
-      </ol>
+      <div class="steps-wrap reveal">
+        <div class="steps-rail" aria-hidden="true">
+          <span class="steps-track-fill" id="stepsTrackFill"></span>
+          <span class="steps-pulse" id="stepsPulse"></span>
+        </div>
+        <ol class="steps" id="processSteps">
+          <li class="step is-active" data-step="0" tabindex="0">
+            <span class="step-num mono">01</span>
+            <h3>Предварительный аудит</h3>
+            <p>Проверка защищённости номера и каналов связи до прибытия гостя.</p>
+          </li>
+          <li class="step" data-step="1" tabindex="0">
+            <span class="step-num mono">02</span>
+            <h3>Псевдонимизация</h3>
+            <p>ФИО заменяется кодовым идентификатором в общей базе отеля (PMS).</p>
+          </li>
+          <li class="step" data-step="2" tabindex="0">
+            <span class="step-num mono">03</span>
+            <h3>Приватный чек-ин</h3>
+            <p>Оформление в закрытой лаунж-зоне на защищённом планшете менеджера.</p>
+          </li>
+          <li class="step" data-step="3" tabindex="0">
+            <span class="step-num mono">04</span>
+            <h3>Контроль доступа</h3>
+            <p>Полная анкета доступна только персональному менеджеру, каждое обращение фиксируется в журнале.</p>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <!-- COMPARISON -->
-  <section class="section" id="compare" aria-labelledby="compare-title">
+  <section class="section section-alt" id="compare" aria-labelledby="compare-title">
     <div class="container">
       <header class="section-head reveal">
         <p class="eyebrow">Новизна подхода</p>
         <h2 id="compare-title">От формальной защиты — к единой системе</h2>
       </header>
       <div class="compare">
-        <div class="compare-col reveal">
-          <h3 class="compare-title">Традиционный подход</h3>
+        <div class="compare-col spotlight reveal">
+          <h3 class="compare-title mono">Традиционный подход</h3>
           <ul>
             <li><b>Разрозненность.</b> Информационная безопасность существует отдельно от сервиса.</li>
             <li><b>Открытость.</b> Общие терминалы и бумажные документы на стойке регистрации.</li>
             <li><b>Реактивность.</b> Проблемы устраняются уже после утечки.</li>
           </ul>
         </div>
-        <div class="compare-col compare-col-accent reveal">
-          <h3 class="compare-title">Подход Digital Guardian</h3>
+        <div class="compare-col compare-col-accent spotlight reveal">
+          <h3 class="compare-title mono">Подход Digital Guardian</h3>
           <ul>
             <li><b>Синтез.</b> Кибербезопасность встроена в стандарты обслуживания.</li>
             <li><b>Изоляция.</b> Локальный защищённый контур для VIP-анкет.</li>
@@ -249,7 +270,7 @@
   </section>
 
   <!-- RESEARCH -->
-  <section class="section section-alt" id="research" aria-labelledby="research-title">
+  <section class="section" id="research" aria-labelledby="research-title">
     <div class="container">
       <header class="section-head reveal">
         <p class="eyebrow">Полевое исследование · 34 респондента</p>
@@ -257,21 +278,39 @@
         <p class="section-lead">Анонимный онлайн-опрос о том, насколько гостей отелей беспокоит сохранность их персональных данных.</p>
       </header>
       <div class="stats">
-        <figure class="stat reveal">
+        <figure class="stat spotlight reveal">
           <figcaption>Важность защиты данных в отеле</figcaption>
-          <div class="stat-value" data-count="94.1">0</div>
+          <div class="stat-gauge">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+              <circle class="ring-fill" cx="60" cy="60" r="50" data-ring="94.1"></circle>
+            </svg>
+            <div class="stat-value mono" data-count="94.1" data-decimals="1" data-suffix="%">94,1%</div>
+          </div>
           <div class="meter"><span data-width="94.1"></span></div>
           <p>считают защиту данных очень важной</p>
         </figure>
-        <figure class="stat reveal">
+        <figure class="stat spotlight reveal">
           <figcaption>Беспокойство при заселении</figcaption>
-          <div class="stat-value" data-count="85.3">0</div>
+          <div class="stat-gauge">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+              <circle class="ring-fill" cx="60" cy="60" r="50" data-ring="85.3"></circle>
+            </svg>
+            <div class="stat-value mono" data-count="85.3" data-decimals="1" data-suffix="%">85,3%</div>
+          </div>
           <div class="meter"><span data-width="85.3"></span></div>
           <p>тревожатся о своих данных часто или иногда</p>
         </figure>
-        <figure class="stat reveal">
+        <figure class="stat spotlight reveal">
           <figcaption>Спрос на усиленную защиту</figcaption>
-          <div class="stat-value" data-count="88.3">0</div>
+          <div class="stat-gauge">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+              <circle class="ring-fill" cx="60" cy="60" r="50" data-ring="88.3"></circle>
+            </svg>
+            <div class="stat-value mono" data-count="88.3" data-decimals="1" data-suffix="%">88,3%</div>
+          </div>
           <div class="meter"><span data-width="88.3"></span></div>
           <p>выбрали бы отель с усиленной защитой данных</p>
         </figure>
@@ -281,7 +320,7 @@
   </section>
 
   <!-- CALCULATOR -->
-  <section class="section" id="calculator" aria-labelledby="calc-title">
+  <section class="section section-alt" id="calculator" aria-labelledby="calc-title">
     <div class="container">
       <header class="section-head reveal">
         <p class="eyebrow">Экономическая модель</p>
@@ -292,44 +331,51 @@
       <div class="calc reveal">
         <form class="calc-form" id="calcForm" onsubmit="return false">
           <div class="field">
-            <label for="rooms">Номеров высокой категории <output id="roomsOut">24</output></label>
+            <label for="rooms">Номеров высокой категории <output class="mono" id="roomsOut">24</output></label>
             <input type="range" id="rooms" min="5" max="100" step="1" value="24">
           </div>
           <div class="field">
             <label for="rate">Средний тариф за ночь, ₽</label>
-            <input type="number" id="rate" min="1000" step="500" value="15000" inputmode="numeric">
+            <input type="number" class="mono" id="rate" min="1000" step="500" value="15000" inputmode="numeric">
           </div>
           <div class="field">
-            <label for="occupancy">Средняя загрузка <output id="occOut">65%</output></label>
+            <label for="occupancy">Средняя загрузка <output class="mono" id="occOut">65%</output></label>
             <input type="range" id="occupancy" min="10" max="100" step="1" value="65">
           </div>
           <div class="field">
-            <label for="markup">Надбавка к тарифу за защиту <output id="markupOut">5%</output></label>
+            <label for="markup">Надбавка к тарифу за защиту <output class="mono" id="markupOut">5%</output></label>
             <input type="range" id="markup" min="1" max="20" step="1" value="5">
           </div>
           <div class="field">
-            <label for="share">Доля гостей, выбравших услугу <output id="shareOut">30%</output></label>
+            <label for="share">Доля гостей, выбравших услугу <output class="mono" id="shareOut">30%</output></label>
             <input type="range" id="share" min="5" max="100" step="5" value="30">
           </div>
           <div class="field">
             <label for="capex">Стоимость внедрения, ₽</label>
-            <input type="number" id="capex" min="0" step="10000" value="350000" inputmode="numeric">
+            <input type="number" class="mono" id="capex" min="0" step="10000" value="350000" inputmode="numeric">
           </div>
-          <p class="formula" id="formula"></p>
+          <p class="formula mono" id="formula"></p>
         </form>
 
         <div class="calc-result" aria-live="polite">
           <div class="res">
             <span class="res-label">Доп. выручка в месяц</span>
-            <span class="res-value" id="resMonth">—</span>
+            <span class="res-value mono" id="resMonth">—</span>
           </div>
           <div class="res">
             <span class="res-label">Доп. выручка в год</span>
-            <span class="res-value" id="resYear">—</span>
+            <span class="res-value mono" id="resYear">—</span>
           </div>
           <div class="res res-main">
             <span class="res-label">Срок окупаемости</span>
             <span class="res-value" id="resPayback">—</span>
+            <div class="payback-scale">
+              <div class="payback-meta">
+                <span id="paybackScaleLabel">Окупаемость за 4 мес. из 12</span>
+                <span class="mono" id="paybackScalePct">33%</span>
+              </div>
+              <div class="meter meter-lg"><span id="paybackBar"></span></div>
+            </div>
           </div>
           <p class="disclaimer">Ориентировочная оценка до вычета налогов и расходов на обслуживание. Реальный эффект зависит от спроса, сезонности и доли гостей, выбравших услугу.</p>
         </div>
@@ -338,7 +384,7 @@
   </section>
 
   <!-- BUDGET -->
-  <section class="section section-alt" id="budget" aria-labelledby="budget-title">
+  <section class="section" id="budget" aria-labelledby="budget-title">
     <div class="container">
       <header class="section-head reveal">
         <p class="eyebrow">Экономическое обоснование</p>
@@ -351,13 +397,53 @@
             <tr><th scope="col">Статья затрат</th><th scope="col">Состав и назначение</th><th scope="col" class="num">Стоимость</th></tr>
           </thead>
           <tbody>
-            <tr><td>Сетевой периметр</td><td>Межсетевой экран и VLAN — изоляция гостевого Wi-Fi от сети отеля</td><td class="num">85&nbsp;000&nbsp;₽</td></tr>
-            <tr><td>Локальный сервер VIP</td><td>Изолированная база данных, шифрование анкет без выхода в облако</td><td class="num">120&nbsp;000&nbsp;₽</td></tr>
-            <tr><td>Зона приватного чек-ина</td><td>Защищённый планшет менеджера и сканер паспортов</td><td class="num">65&nbsp;000&nbsp;₽</td></tr>
-            <tr><td>Внедрение и обучение</td><td>Аудит по 152-ФЗ «О персональных данных», инструктаж персонала</td><td class="num">80&nbsp;000&nbsp;₽</td></tr>
+            <tr>
+              <td>Сетевой периметр</td>
+              <td>
+                Межсетевой экран и VLAN — изоляция гостевого Wi-Fi от сети отеля
+                <div class="budget-share">
+                  <div class="meter"><span data-width="24"></span></div>
+                  <span class="budget-pct mono">24% бюджета</span>
+                </div>
+              </td>
+              <td class="num mono">85&nbsp;000&nbsp;₽</td>
+            </tr>
+            <tr>
+              <td>Локальный сервер VIP</td>
+              <td>
+                Изолированная база данных, шифрование анкет без выхода в облако
+                <div class="budget-share">
+                  <div class="meter"><span data-width="34"></span></div>
+                  <span class="budget-pct mono">34% бюджета</span>
+                </div>
+              </td>
+              <td class="num mono">120&nbsp;000&nbsp;₽</td>
+            </tr>
+            <tr>
+              <td>Зона приватного чек&#8209;ина</td>
+              <td>
+                Защищённый планшет менеджера и сканер паспортов
+                <div class="budget-share">
+                  <div class="meter"><span data-width="19"></span></div>
+                  <span class="budget-pct mono">19% бюджета</span>
+                </div>
+              </td>
+              <td class="num mono">65&nbsp;000&nbsp;₽</td>
+            </tr>
+            <tr>
+              <td>Внедрение и обучение</td>
+              <td>
+                Аудит по 152-ФЗ «О персональных данных», инструктаж персонала
+                <div class="budget-share">
+                  <div class="meter"><span data-width="23"></span></div>
+                  <span class="budget-pct mono">23% бюджета</span>
+                </div>
+              </td>
+              <td class="num mono">80&nbsp;000&nbsp;₽</td>
+            </tr>
           </tbody>
           <tfoot>
-            <tr><td>Итого</td><td>Полный цикл пилотного внедрения</td><td class="num">350&nbsp;000&nbsp;₽</td></tr>
+            <tr><td>Итого</td><td>Полный цикл пилотного внедрения</td><td class="num mono">350&nbsp;000&nbsp;₽</td></tr>
           </tfoot>
         </table>
       </div>
@@ -365,7 +451,7 @@
   </section>
 
   <!-- AUDIT -->
-  <section class="section" id="audit" aria-labelledby="audit-title">
+  <section class="section section-alt" id="audit" aria-labelledby="audit-title">
     <div class="container audit-grid">
       <header class="reveal">
         <p class="eyebrow">Экспресс-аудит</p>
@@ -374,6 +460,14 @@
       </header>
 
       <form class="audit reveal" id="auditForm">
+        <div class="audit-progress">
+          <div class="audit-progress-head">
+            <span>Прогресс заполнения</span>
+            <span class="mono" id="auditProgressText">Отвечено: 0 из 5</span>
+          </div>
+          <div class="meter"><span id="auditProgressBar"></span></div>
+        </div>
+
         <fieldset>
           <legend>1. Как устроен гостевой Wi-Fi?</legend>
           <label><input type="radio" name="q1" value="2" required> Изолирован от служебной сети (VLAN)</label>
@@ -404,15 +498,23 @@
           <label><input type="radio" name="q5" value="1"> Только при приёме на работу</label>
           <label><input type="radio" name="q5" value="0"> Нет</label>
         </fieldset>
-        <button type="submit" class="btn btn-dark" id="auditSubmit">Получить результат</button>
+        <button type="submit" class="btn btn-accent" id="auditSubmit"><span class="btn-label">Получить результат</span></button>
 
         <div class="audit-result" id="auditResult" hidden>
-          <div class="ar-head">
-            <span class="ar-score" id="arScore">0/10</span>
-            <span class="ar-level" id="arLevel"></span>
+          <div class="ar-top">
+            <div class="ar-ring-wrap">
+              <svg class="ring ring-sm" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+                <circle class="ring-fill" id="arRing" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <span class="ar-score mono" id="arScore">0/10</span>
+            </div>
+            <div class="ar-summary">
+              <span class="ar-level" id="arLevel"></span>
+              <p id="arText"></p>
+            </div>
           </div>
           <div class="meter meter-lg"><span id="arMeter"></span></div>
-          <p id="arText"></p>
           <ul id="arTips" class="ar-tips"></ul>
         </div>
       </form>
@@ -420,45 +522,45 @@
   </section>
 
   <!-- SURVEY CTA -->
-  <section class="section section-dark cta-survey" id="survey" aria-labelledby="survey-title">
+  <section class="section cta-survey" id="survey" aria-labelledby="survey-title">
     <div class="container cta-inner reveal">
       <div>
-        <p class="eyebrow eyebrow-light">Анонимный опрос</p>
+        <p class="eyebrow">Анонимный опрос</p>
         <h2 id="survey-title">Помогите сделать отели безопаснее</h2>
         <p>Пройдите короткое анкетирование о защите персональных данных гостей — это займёт около двух минут.</p>
       </div>
-      <a href="https://forms.gle/xtH3EbgmmN2rxQ2H8" target="_blank" rel="noopener" class="btn btn-gold" id="surveyBtn">Пройти анкетирование ↗</a>
+      <a href="https://forms.gle/xtH3EbgmmN2rxQ2H8" target="_blank" rel="noopener" class="btn btn-accent" id="surveyBtn">Пройти анкетирование ↗</a>
     </div>
   </section>
 
   <!-- TEAM -->
-  <section class="section" id="team" aria-labelledby="team-title">
+  <section class="section section-alt" id="team" aria-labelledby="team-title">
     <div class="container">
       <header class="section-head reveal">
         <p class="eyebrow">Распределение ролей</p>
         <h2 id="team-title">Команда проекта</h2>
       </header>
       <div class="team">
-        <article class="member reveal">
-          <span class="avatar">ПА</span>
+        <article class="member spotlight reveal">
+          <span class="avatar mono">ПА</span>
           <h3>Пронин Андрей</h3>
           <p class="role">Лидер проекта, координатор</p>
           <p>Организация работы команды, распределение задач, контроль сроков и архитектура концепции.</p>
         </article>
-        <article class="member reveal">
-          <span class="avatar">КМ</span>
+        <article class="member spotlight reveal">
+          <span class="avatar mono">КМ</span>
           <h3>Корепанов Марк</h3>
           <p class="role">Доводчик, технический специалист</p>
           <p>Разработка и наполнение веб-сайта, реализация интерактивных инструментов.</p>
         </article>
-        <article class="member reveal">
-          <span class="avatar">ХИ</span>
+        <article class="member spotlight reveal">
+          <span class="avatar mono">ХИ</span>
           <h3>Хохлов Иван</h3>
           <p class="role">Координатор, разведчик</p>
           <p>Поиск и анализ информации, изучение существующих решений, координация участников.</p>
         </article>
-        <article class="member reveal">
-          <span class="avatar">НБ</span>
+        <article class="member spotlight reveal">
+          <span class="avatar mono">НБ</span>
           <h3>Никитин Богдан</h3>
           <p class="role">Критик, аналитик</p>
           <p>Оценка рисков, выявление недостатков и тестирование прототипа.</p>
@@ -467,17 +569,17 @@
 
       <h3 class="list-title reveal" id="plan">Календарный план</h3>
       <ol class="timeline reveal">
-        <li><span>Октябрь</span><p>Анализ угроз для данных VIP-гостей и способов безопасной обработки данных</p></li>
-        <li><span>Октябрь–ноябрь</span><p>Разработка концепции и структуры Digital Guardian, опрос аудитории</p></li>
-        <li><span>Ноябрь</span><p>Разработка и наполнение демонстрационного веб-сайта</p></li>
-        <li><span>Ноябрь–декабрь</span><p>Реализация и проверка функций, исправление ошибок</p></li>
-        <li><span>До 31 декабря</span><p>Итоговые материалы, рекомендации и защита проекта</p></li>
+        <li><span class="mono">Октябрь</span><p>Анализ угроз для данных VIP-гостей и способов безопасной обработки данных</p></li>
+        <li><span class="mono">Октябрь–ноябрь</span><p>Разработка концепции и структуры Digital Guardian, опрос аудитории</p></li>
+        <li><span class="mono">Ноябрь</span><p>Разработка и наполнение демонстрационного веб-сайта</p></li>
+        <li><span class="mono">Ноябрь–декабрь</span><p>Реализация и проверка функций, исправление ошибок</p></li>
+        <li><span class="mono">До 31 декабря</span><p>Итоговые материалы, рекомендации и защита проекта</p></li>
       </ol>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section class="section section-alt" id="faq" aria-labelledby="faq-title">
+  <section class="section" id="faq" aria-labelledby="faq-title">
     <div class="container faq-grid">
       <header class="reveal">
         <p class="eyebrow">Вопросы и ответы</p>
@@ -486,47 +588,47 @@
       <div class="faq reveal">
         <details>
           <summary>Что такое Digital Guardian?</summary>
-          <p>Это концепция комплексной системы цифровой безопасности для премиальных отелей: закрытое заселение, локальное хранение данных, защита сетевого периметра и регулярная оценка рисков.</p>
+          <div class="faq-body"><div class="faq-body-inner"><p>Это концепция комплексной системы цифровой безопасности для премиальных отелей: закрытое заселение, локальное хранение данных, защита сетевого периметра и регулярная оценка рисков.</p></div></div>
         </details>
         <details>
           <summary>Это готовый коммерческий продукт?</summary>
-          <p>Нет. Это учебный исследовательский проект: сайт демонстрирует концепцию и инструменты оценки рисков. Для реального внедрения нужны техническое проектирование и испытания.</p>
+          <div class="faq-body"><div class="faq-body-inner"><p>Нет. Это учебный исследовательский проект: сайт демонстрирует концепцию и инструменты оценки рисков. Для реального внедрения нужны техническое проектирование и испытания.</p></div></div>
         </details>
         <details>
           <summary>Что такое псевдонимизация?</summary>
-          <p>Замена ФИО гостя на кодовый идентификатор в общей базе отеля. Сотрудники, которым не нужны реальные данные, видят только код, а полная анкета доступна ограниченному кругу лиц.</p>
+          <div class="faq-body"><div class="faq-body-inner"><p>Замена ФИО гостя на кодовый идентификатор в общей базе отеля. Сотрудники, которым не нужны реальные данные, видят только код, а полная анкета доступна ограниченному кругу лиц.</p></div></div>
         </details>
         <details>
           <summary>Как проект связан с законодательством?</summary>
-          <p>Меры Digital Guardian опираются на требования Федерального закона № 152-ФЗ «О персональных данных»: ограничение доступа, защита при хранении и обучение персонала.</p>
+          <div class="faq-body"><div class="faq-body-inner"><p>Меры Digital Guardian опираются на требования Федерального закона № 152-ФЗ «О персональных данных»: ограничение доступа, защита при хранении и обучение персонала.</p></div></div>
         </details>
         <details>
           <summary>Как считает калькулятор окупаемости?</summary>
-          <p>Номера × тариф × загрузка × 30 дней × надбавка за защиту × доля гостей, выбравших услугу. Срок окупаемости — стоимость внедрения, делённая на дополнительную выручку в месяц. Результат ориентировочный и не является финансовой гарантией.</p>
+          <div class="faq-body"><div class="faq-body-inner"><p>Номера × тариф × загрузка × 30 дней × надбавка за защиту × доля гостей, выбравших услугу. Срок окупаемости — стоимость внедрения, делённая на дополнительную выручку в месяц. Результат ориентировочный и не является финансовой гарантией.</p></div></div>
         </details>
         <details>
           <summary>Сохраняются ли ответы экспресс-аудита?</summary>
-          <p>Нет. Расчёт выполняется прямо в браузере, ответы никуда не отправляются.</p>
+          <div class="faq-body"><div class="faq-body-inner"><p>Нет. Расчёт выполняется прямо в браузере, ответы никуда не отправляются.</p></div></div>
         </details>
       </div>
     </div>
   </section>
 
   <!-- RESULTS -->
-  <section class="section section-dark" id="results" aria-labelledby="results-title">
+  <section class="section section-alt" id="results" aria-labelledby="results-title">
     <div class="container">
       <header class="section-head reveal">
-        <p class="eyebrow eyebrow-light">Выводы и развитие</p>
+        <p class="eyebrow">Выводы и развитие</p>
         <h2 id="results-title">Итоги проекта</h2>
       </header>
-      <div class="compare compare-dark">
-        <div class="compare-col reveal">
-          <h3 class="compare-title">Практический результат</h3>
-          <p>Разработаны концепция защиты данных VIP-гостей, алгоритм конфиденциального заезда, демонстрационный сайт с инструментами оценки рисков и смета пилотного внедрения.</p>
+      <div class="compare">
+        <div class="compare-col spotlight reveal">
+          <h3 class="compare-title mono">Практический результат</h3>
+          <p class="result-copy">Разработаны концепция защиты данных VIP-гостей, алгоритм конфиденциального заезда, демонстрационный сайт с инструментами оценки рисков и смета пилотного внедрения.</p>
         </div>
-        <div class="compare-col reveal">
-          <h3 class="compare-title">Вектор развития</h3>
-          <p>Интеграция с PMS (системами управления отелем), пилотное тестирование в отеле Санкт-Петербурга и адаптация концепции под сетевые гостиницы.</p>
+        <div class="compare-col compare-col-accent spotlight reveal">
+          <h3 class="compare-title mono">Вектор развития</h3>
+          <p class="result-copy">Интеграция с PMS (системами управления отелем), пилотное тестирование в отеле Санкт-Петербурга и адаптация концепции под сетевые гостиницы.</p>
         </div>
       </div>
     </div>
