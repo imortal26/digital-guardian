@@ -657,4 +657,191 @@
       });
     });
   }
+
+  /* ---------- Interactive Cursor-Following Background Field (#bgField) ---------- */
+  const bgCanvas = $('#bgField');
+  if (bgCanvas && !reducedMotion) {
+    const ctx = bgCanvas.getContext('2d');
+    if (ctx) {
+      let w = 0, h = 0, dpr = 1;
+      let particles = [];
+      let rafId = null;
+
+      const pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false };
+      const RADIUS = 250;
+      const LINK_DIST = 125;
+
+      const buildParticles = () => {
+        const area = w * h;
+        const count = Math.max(85, Math.min(210, Math.floor(area / 7800)));
+        particles = Array.from({ length: count }, (_, idx) => {
+          const ox = Math.random() * w;
+          const oy = Math.random() * h;
+          return {
+            ox, oy,
+            x: ox, y: oy,
+            vx: 0, vy: 0,
+            len: 4 + Math.random() * 5.5,
+            angle: Math.random() * Math.PI * 2,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.006 + Math.random() * 0.008,
+            isNode: idx % 4 === 0,
+          };
+        });
+      };
+
+      const resizeCanvas = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        bgCanvas.width = Math.floor(w * dpr);
+        bgCanvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildParticles();
+      };
+
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      window.addEventListener('pointermove', e => {
+        pointer.tx = e.clientX;
+        pointer.ty = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+      window.addEventListener('pointerleave', () => {
+        pointer.active = false;
+      }, { passive: true });
+
+      const drawFrame = () => {
+        ctx.clearRect(0, 0, w, h);
+
+        if (pointer.active) {
+          if (pointer.x < -1000) {
+            pointer.x = pointer.tx;
+            pointer.y = pointer.ty;
+          } else {
+            pointer.x += (pointer.tx - pointer.x) * 0.14;
+            pointer.y += (pointer.ty - pointer.y) * 0.14;
+          }
+
+          // Soft ambient aura following the cursor
+          const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, RADIUS * 1.15);
+          glow.addColorStop(0, 'rgba(20, 184, 166, 0.095)');
+          glow.addColorStop(0.55, 'rgba(45, 212, 191, 0.03)');
+          glow.addColorStop(1, 'rgba(7, 11, 18, 0)');
+          ctx.fillStyle = glow;
+          ctx.fillRect(
+            Math.max(0, pointer.x - RADIUS * 1.2),
+            Math.max(0, pointer.y - RADIUS * 1.2),
+            RADIUS * 2.4,
+            RADIUS * 2.4
+          );
+        }
+
+        const activeNodes = [];
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.phase += p.speed;
+
+          // Subtle organic drift around anchor
+          const driftX = p.ox + Math.cos(p.phase) * 14;
+          const driftY = p.oy + Math.sin(p.phase * 0.85) * 14;
+
+          let force = 0;
+          let targetAngle = p.angle + Math.sin(p.phase) * 0.35;
+
+          if (pointer.active) {
+            const dx = pointer.x - p.x;
+            const dy = pointer.y - p.y;
+            const dist = Math.hypot(dx, dy);
+
+            if (dist < RADIUS && dist > 0.001) {
+              force = 1 - dist / RADIUS;
+              const pull = force * force * 24;
+              // Gentle orbital + magnetic attraction toward cursor
+              const nx = dx / dist;
+              const ny = dy / dist;
+              p.vx += (nx * pull * 0.055) + (-ny * force * 0.35);
+              p.vy += (ny * pull * 0.055) + (nx * force * 0.35);
+              targetAngle = Math.atan2(dy, dx);
+              activeNodes.push({ x: p.x, y: p.y, force });
+            }
+          }
+
+          // Spring return to drifting origin + damping
+          p.vx += (driftX - p.x) * 0.032;
+          p.vy += (driftY - p.y) * 0.032;
+          p.vx *= 0.86;
+          p.vy *= 0.86;
+          p.x += p.vx;
+          p.y += p.vy;
+
+          // Draw cyber-dash or security node
+          const alpha = 0.14 + force * 0.68;
+          const len = p.len + force * 6;
+          const cos = Math.cos(targetAngle);
+          const sin = Math.sin(targetAngle);
+
+          ctx.strokeStyle = force > 0.08
+            ? `rgba(45, 212, 191, ${alpha.toFixed(3)})`
+            : `rgba(148, 163, 184, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.2 + force * 1.1;
+          ctx.lineCap = 'round';
+
+          ctx.beginPath();
+          ctx.moveTo(p.x - cos * len * 0.5, p.y - sin * len * 0.5);
+          ctx.lineTo(p.x + cos * len * 0.5, p.y + sin * len * 0.5);
+          ctx.stroke();
+
+          if (p.isNode && force > 0.15) {
+            ctx.fillStyle = `rgba(94, 234, 212, ${(0.25 + force * 0.65).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 1.6 + force * 1.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Connect nearby energized nodes inside the cursor's aura
+        if (activeNodes.length > 1) {
+          ctx.lineWidth = 0.8;
+          for (let i = 0; i < activeNodes.length; i++) {
+            const a = activeNodes[i];
+            for (let j = i + 1; j < activeNodes.length; j++) {
+              const b = activeNodes[j];
+              const d = Math.hypot(a.x - b.x, a.y - b.y);
+              if (d < LINK_DIST) {
+                const lineAlpha = (1 - d / LINK_DIST) * Math.min(a.force, b.force) * 0.38;
+                if (lineAlpha > 0.015) {
+                  ctx.strokeStyle = `rgba(45, 212, 191, ${lineAlpha.toFixed(3)})`;
+                  ctx.beginPath();
+                  ctx.moveTo(a.x, a.y);
+                  ctx.lineTo(b.x, b.y);
+                  ctx.stroke();
+                }
+              }
+            }
+          }
+        }
+
+        rafId = requestAnimationFrame(drawFrame);
+      };
+
+      const startField = () => {
+        if (!rafId && !document.hidden) rafId = requestAnimationFrame(drawFrame);
+      };
+      const stopField = () => {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      };
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopField();
+        else startField();
+      });
+
+      resizeCanvas();
+      startField();
+    }
+  }
 })();
