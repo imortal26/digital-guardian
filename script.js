@@ -59,6 +59,31 @@
     if (nav.classList.contains('open') && !nav.contains(e.target) && !burger.contains(e.target)) closeMenu();
   });
 
+  /* ---------- QR Modal ---------- */
+  const qrModal = $('#qrModal');
+  const openQrBtn = $('#openQrBtn');
+  const footerQrBtn = $('#footerQrBtn');
+  const closeQrBtn = $('#closeQrBtn');
+  const closeQrFooterBtn = $('#closeQrFooterBtn');
+  if (qrModal) {
+    const openQr = () => {
+      closeMenu();
+      if (typeof qrModal.showModal === 'function') qrModal.showModal();
+      else qrModal.setAttribute('open', '');
+    };
+    const closeQr = () => {
+      if (typeof qrModal.close === 'function') qrModal.close();
+      else qrModal.removeAttribute('open');
+    };
+    if (openQrBtn) openQrBtn.addEventListener('click', openQr);
+    if (footerQrBtn) footerQrBtn.addEventListener('click', openQr);
+    if (closeQrBtn) closeQrBtn.addEventListener('click', closeQr);
+    if (closeQrFooterBtn) closeQrFooterBtn.addEventListener('click', closeQr);
+    qrModal.addEventListener('click', e => {
+      if (e.target === qrModal) closeQr();
+    });
+  }
+
   /* ---------- Active nav link ---------- */
   const navLinks = $$('a[href^="#"]', nav);
   const sections = navLinks.map(a => $(a.getAttribute('href'))).filter(Boolean);

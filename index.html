@@ -36,7 +36,18 @@
       <a href="#team">Команда</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a href="#survey" class="btn btn-accent btn-sm header-cta">Пройти опрос</a>
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost btn-sm header-qr" id="openQrBtn" aria-haspopup="dialog" aria-label="Показать QR-код на сайт">
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="5.5" height="5.5" rx="1"/>
+          <rect x="12" y="2.5" width="5.5" height="5.5" rx="1"/>
+          <rect x="2.5" y="12" width="5.5" height="5.5" rx="1"/>
+          <path d="M12 12h2v2h-2zM15.5 12h2v2h-2zM12 15.5h2v2h-2zM15.5 15.5h2v2h-2z"/>
+        </svg>
+        <span>QR-код</span>
+      </button>
+      <a href="#survey" class="btn btn-accent btn-sm header-cta">Пройти опрос</a>
+    </div>
     <button class="burger" id="burgerBtn" aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
       <span></span><span></span><span></span>
     </button>
@@ -652,16 +663,33 @@
       <a href="#team">Команда</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <div class="footer-qr">
+    <button type="button" class="footer-qr" id="footerQrBtn" aria-haspopup="dialog" aria-label="Открыть крупный QR-код">
       <img src="assets/qr-site.png" width="84" height="84" alt="QR-код для перехода на сайт Digital Guardian">
       <span class="mono">Открыть<br>с телефона</span>
-    </div>
+    </button>
   </div>
   <div class="container footer-bottom">
     <span>© 2026 Digital Guardian. Учебный проект, не является коммерческим предложением.</span>
     <a href="#top">Наверх ↑</a>
   </div>
 </footer>
+
+<dialog class="qr-modal" id="qrModal" aria-labelledby="qrModalTitle">
+  <div class="qr-modal-box">
+    <button type="button" class="qr-close" id="closeQrBtn" aria-label="Закрыть">×</button>
+    <p class="eyebrow">Быстрый доступ</p>
+    <h2 id="qrModalTitle">Открыть сайт с телефона</h2>
+    <p class="qr-sub">Наведите камеру смартфона — ссылка откроется сразу.</p>
+    <div class="qr-frame">
+      <img src="assets/qr-site.png" width="280" height="280" alt="QR-код на сайт https://imortal26.github.io/digital-guardian/">
+    </div>
+    <p class="qr-url mono">imortal26.github.io/digital-guardian</p>
+    <div class="qr-actions">
+      <a href="assets/qr-site.png" download="digital-guardian-qr.png" class="btn btn-accent btn-sm">Скачать PNG</a>
+      <button type="button" class="btn btn-ghost btn-sm" id="closeQrFooterBtn">Закрыть</button>
+    </div>
+  </div>
+</dialog>
 
 <script src="script.js"></script>
 </body>
